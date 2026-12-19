@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#070a16">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="雨境十三页 AMANE: THE THIRTEENTH PAGE — 原创科幻哲学视觉小说">
+<title>雨境十三页 ─ AMANE: THE THIRTEENTH PAGE</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23070a16'/%3E%3Ctext x='32' y='46' font-size='40' fill='%237fe6ff' text-anchor='middle' font-family='serif'%3E%E9%9B%A8%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="./assets/fonts/AMANE-Sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./assets/fonts/AMANE-Sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./assets/fonts/AMANE-Serif-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./css/reset.css">
+<link rel="stylesheet" href="./css/global.css">
+<link rel="stylesheet" href="./css/layout.css">
+<link rel="stylesheet" href="./css/dialogue.css">
+<link rel="stylesheet" href="./css/menus.css">
+<link rel="stylesheet" href="./css/exploration.css">
+<link rel="stylesheet" href="./css/animations.css">
+<link rel="stylesheet" href="./css/responsive.css">
+<link rel="stylesheet" href="./css/preloader.css">
+</head>
+<body class="is-preloading">
+<div id="preloader" role="status" aria-live="polite">
+  <div class="pl-rain"></div>
+  <div class="pl-glow"></div>
+  <div class="pl-card">
+    <div class="pl-brand">AMANE · THE THIRTEENTH PAGE</div>
+    <h1 class="pl-title">雨境十三页</h1>
+    <p class="pl-status" id="pl-status">正在校验高清素材…</p>
+    <div class="pl-track" aria-hidden="true"><div class="pl-fill" id="pl-fill"></div></div>
+    <div class="pl-meta"><span id="pl-percent">0%</span><span id="pl-bytes">0.0 / 0.0 MB</span></div>
+    <p class="pl-note">首次进入会完整下载全部高清素材（约 <b id="pl-total">220</b> MB），下载完成前不会进入首页。<br>之后将从本机缓存直接启动。</p>
+    <button class="pl-retry" id="pl-retry" hidden>重新下载</button>
+  </div>
+</div>
+<div id="app">
+  <div id="stage">
+    <div id="bg-layer" class="layer"></div>
+    <div id="far-layer" class="layer"></div>
+    <canvas id="fx-canvas"></canvas>
+    <div id="char-layer" class="layer"></div>
+    <div id="cg-layer" class="layer"></div>
+    <div id="weather-layer" class="layer"></div>
+    <div id="vignette"></div>
+    <div id="grain"></div>
+  </div>
+
+  <div id="hud">
+    <div id="hud-left">
+      <span id="hud-chapter">序章</span>
+    </div>
+    <div id="hud-right">
+      <button class="hud-btn" id="btn-auto" title="自动播放（A）"><span class="ico">▶</span><span class="lbl">AUTO</span></button>
+      <button class="hud-btn" id="btn-skip" title="跳过已读（S）"><span class="ico">≫</span><span class="lbl">SKIP</span></button>
+      <button class="hud-btn" id="btn-log" title="对话历史（L）"><span class="ico">☰</span><span class="lbl">LOG</span></button>
+      <button class="hud-btn" id="btn-qsave" title="快速存档（F5）"><span class="ico">⤓</span><span class="lbl">Q.SAVE</span></button>
+      <button class="hud-btn" id="btn-menu" title="菜单（Esc）"><span class="ico">✕</span><span class="lbl">MENU</span></button>
+    </div>
+  </div>
+
+  <div id="dialogue" class="hidden">
+    <div id="nameplate"><span id="speaker"></span></div>
+    <div id="textbox">
+      <p id="dialogue-text"></p>
+      <span id="next-indicator">▼</span>
+    </div>
+    <div id="dialogue-tools">
+      <button class="mini-btn" id="btn-history">历史</button>
+      <button class="mini-btn" id="btn-auto2">自动</button>
+    </div>
+  </div>
+
+  <div id="overlay-root"></div>
+  <div id="toast-root"></div>
+
+  <div id="boot-error" class="hidden">
+    <div class="boot-card">
+      <h1>AMANE-13</h1>
+      <p class="boot-sub">无法启动本地模块</p>
+      <p>本作使用 ES Modules。请通过 HTTP 静态服务器打开，而不是双击文件。</p>
+      <pre>cd AMANE-13
+python3 -m http.server 8080
+# 浏览器访问 http://localhost:8080</pre>
+      <p class="boot-note">若已在服务器下运行仍看到此提示，请打开开发者工具查看控制台错误。</p>
+    </div>
+  </div>
+
+  <noscript><div class="boot-card"><p>本作需要启用 JavaScript。</p></div></noscript>
+</div>
+
+<script>
+  window.__AMANE_BOOTED__ = false;
+  window.__AMANE_PRELOADING__ = true;
+  setTimeout(function () {
+    if (!window.__AMANE_BOOTED__ && !window.__AMANE_PRELOADING__) {
+      var el = document.getElementById('boot-error');
+      if (el) el.classList.remove('hidden');
+    }
+  }, 8000);
+</script>
+<script>window.__ART_EXT__ = { portrait: "png", bg: "jpg", cg: "jpg" };</script>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
