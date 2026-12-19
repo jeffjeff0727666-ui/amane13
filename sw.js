@@ -1,10 +1,10 @@
 /**
  * sw.js — 全量素材缓存
- * 页面预载器把素材写入 amane-assets-v3；
+ * 页面预载器把素材写入 amane-assets-v4；
  * 这里在后续 <img>/CSS 请求时直接从同一缓存返回，避免二次下载与显示延迟。
  */
-const SHELL_CACHE = "amane-shell-v3";
-const ASSET_CACHE = "amane-assets-v3";
+const SHELL_CACHE = "amane-shell-v4";
+const ASSET_CACHE = "amane-assets-v4";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {
@@ -58,11 +58,12 @@ self.addEventListener("fetch", (event) => {
 
   event.respondWith((async () => {
     const cache = await caches.open(SHELL_CACHE);
-    const hit = await cache.match(req, { ignoreVary: true });
-    const network = fetch(req).then((res) => {
+    try {
+      const res = await fetch(req);
       if (res && res.status === 200) cache.put(req, res.clone()).catch(() => {});
       return res;
-    }).catch(() => hit);
-    return hit || network;
+    } catch (err) {
+      return (await cache.match(req, { ignoreVary: true })) || Response.error();
+    }
   })());
 });
