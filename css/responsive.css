@@ -1,0 +1,56 @@
+/* responsive.css — 移动端与横竖屏适配 */
+@media (max-width: 900px) {
+  #dialogue { width: calc(100% - 20px); bottom: calc(10px + var(--safe-b)); }
+  #textbox { min-height: 132px; padding: 18px 20px 24px; }
+  #dialogue-text { font-size: 16px; line-height: 1.9; }
+  #speaker { font-size: 14px; }
+  .char-sprite { height: 64%; bottom: 23%; max-width: 44vw; }
+  .terminal { grid-template-columns: 1fr; grid-template-rows: 40% 1fr; }
+  .term-side { border-right: 0; border-bottom: 1px solid var(--line); }
+  .grid.cols-3, .grid.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .setting-row { grid-template-columns: 120px 1fr 48px; gap: 10px; }
+  .mm-nav { max-width: 100%; }
+  .mm-nav .nav-item { font-size: 15px; padding: 8px 2px; }
+  .mm-logo { font-size: clamp(38px, 12vw, 64px); }
+}
+
+@media (max-width: 560px) {
+  #hud-chapter { font-size: 10px; letter-spacing: .16em; }
+  #dialogue-text { font-size: 15px; line-height: 1.85; }
+  #textbox { min-height: 116px; padding: 14px 16px 22px; }
+  #nameplate { margin-left: 8px; padding: 5px 14px 5px 12px; }
+  .char-sprite { height: 56%; bottom: 27%; max-width: 74vw; }
+  .screen { padding: calc(12px + var(--safe-t)) 14px calc(12px + var(--safe-b)); }
+  .screen-title { font-size: 16px; letter-spacing: .2em; }
+  .slots { grid-template-columns: 1fr; }
+  .grid.cols-2, .grid.cols-3, .grid.cols-4 { grid-template-columns: 1fr; }
+  .setting-row { grid-template-columns: 1fr 46px; grid-template-areas: "label value" "ctrl ctrl"; }
+  .setting-row .s-label { grid-area: label; }
+  .setting-row .s-value { grid-area: value; }
+  .setting-row .s-ctrl { grid-area: ctrl; }
+  .explore-panel { padding: 16px 16px; }
+  .explore-panel p { font-size: 13px; }
+  .hotspot { width: 52px; height: 52px; }
+  .log-entry .log-text { font-size: 13px; }
+  .mm-inner { padding: calc(18px + var(--safe-t)) 18px calc(16px + var(--safe-b)); }
+}
+
+/* 横屏手机：压低 UI */
+@media (orientation: landscape) and (max-height: 520px) {
+  #textbox { min-height: 92px; padding: 12px 18px 16px; }
+  #dialogue-text { font-size: 14px; line-height: 1.7; }
+  #dialogue-tools { display: none; }
+  .char-sprite { height: 86%; bottom: 0; max-width: 34vw; }
+  .mm-inner { justify-content: center; gap: 14px; }
+  .mm-titleblock { margin-top: 0; }
+  .mm-logo { font-size: clamp(30px, 6vw, 52px); }
+  .mm-nav .nav-item { padding: 5px 2px; font-size: 14px; }
+  #hud { padding-top: calc(4px + var(--safe-t)); padding-bottom: 4px; }
+}
+
+/* 超宽屏：限制对话与人物比例 */
+@media (min-width: 1600px) {
+  #dialogue { width: 1180px; }
+  #dialogue-text { font-size: 21px; }
+  .char-sprite { max-width: 34vw; }
+}

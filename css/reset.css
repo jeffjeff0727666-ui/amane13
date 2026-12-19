@@ -1,0 +1,19 @@
+/* reset.css — AMANE-13 */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; }
+body {
+  overflow: hidden;
+  background: #05070f;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, h4, p, figure, blockquote, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+button:focus { outline: none; }
+button:focus-visible { outline: 1px solid #7fe6ff; outline-offset: 3px; }
+img, svg, canvas { display: block; max-width: 100%; }
+input, select, textarea { font: inherit; color: inherit; }
+::selection { background: rgba(127, 230, 255, .28); }

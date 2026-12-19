@@ -1,0 +1,56 @@
+/* exploration.css — 场景探索 */
+.explore {
+  position: absolute; inset: 0; z-index: 55;
+  background: #04060c;
+  display: flex; flex-direction: column;
+  animation: screenIn .3s ease both;
+}
+.explore-stage { position: relative; flex: 1 1 auto; overflow: hidden; }
+.explore-bg { position: absolute; inset: 0; background: center/cover no-repeat; filter: brightness(.72) saturate(1.05); transform: scale(1.02); }
+.explore-bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(70% 60% at 50% 45%, transparent, rgba(3, 6, 12, .8)); }
+.explore-head {
+  position: absolute; left: 0; right: 0; top: 0; z-index: 3;
+  padding: calc(14px + var(--safe-t)) calc(18px + var(--safe-r)) 14px calc(18px + var(--safe-l));
+  display: flex; align-items: center; justify-content: space-between;
+  background: linear-gradient(180deg, rgba(4, 7, 14, .92), transparent);
+}
+.explore-title { font-family: var(--font-serif); font-size: 15px; letter-spacing: .24em; color: #e6f1ff; }
+.explore-title small { display: block; font-family: var(--font-mono); font-size: 9px; letter-spacing: .3em; color: var(--cyan); margin-top: 5px; }
+.explore-count { font-family: var(--font-mono); font-size: 11px; color: var(--cyan); letter-spacing: .1em; }
+.hotspot {
+  position: absolute; transform: translate(-50%, -50%);
+  width: 64px; height: 64px; display: grid; place-items: center;
+  color: var(--cyan);
+}
+.hotspot .hs-ring {
+  position: absolute; inset: 0; border: 1px solid rgba(127, 230, 255, .7); border-radius: 50%;
+  animation: hotspotPulse 2.4s ease-out infinite;
+}
+.hotspot .hs-ring:nth-child(2) { animation-delay: .8s; }
+.hotspot .hs-core {
+  width: 12px; height: 12px; border-radius: 50%; background: var(--cyan);
+  box-shadow: 0 0 18px var(--cyan);
+}
+.hotspot .hs-label {
+  position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+  margin-top: 8px; white-space: nowrap; font-size: 11px; letter-spacing: .16em;
+  color: #dff3ff; text-shadow: 0 2px 8px #000; padding: 2px 6px;
+  background: rgba(6, 12, 22, .6); border: 1px solid var(--line);
+}
+.hotspot.done .hs-core { background: var(--ink-faint); box-shadow: none; }
+.hotspot.done .hs-ring { border-color: rgba(150, 160, 180, .35); animation: none; }
+.hotspot.done .hs-label { color: var(--ink-faint); }
+.hotspot:hover .hs-core { transform: scale(1.4); }
+.hotspot:active .hs-core { transform: scale(.9); }
+
+.explore-panel {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  bottom: calc(16px + var(--safe-b)); width: min(760px, calc(100% - 28px));
+  border: 1px solid var(--line-hi); background: rgba(8, 13, 24, .94);
+  padding: 20px 24px; z-index: 4; backdrop-filter: blur(16px);
+  animation: panelUp .3s ease both;
+}
+.explore-panel h4 { font-family: var(--font-serif); font-size: 16px; letter-spacing: .16em; color: #eaf4ff; margin-bottom: 8px; }
+.explore-panel p { font-family: var(--font-serif); font-size: 14px; line-height: 1.95; color: var(--ink-dim); }
+.explore-panel .ep-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+.explore-hint { font-size: 11px; color: var(--ink-faint); letter-spacing: .16em; }

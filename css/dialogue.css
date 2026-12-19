@@ -1,0 +1,100 @@
+/* dialogue.css — 对话框与文字 */
+#dialogue {
+  position: absolute;
+  left: 50%; transform: translateX(-50%);
+  bottom: calc(18px + var(--safe-b));
+  width: min(1120px, calc(100% - 32px));
+  z-index: 30;
+  transition: opacity .25s ease, transform .25s ease;
+}
+#dialogue.hidden { display: none; }
+#dialogue.fade-out { opacity: 0; transform: translateX(-50%) translateY(8px); }
+
+#nameplate {
+  display: inline-flex; align-items: center;
+  margin-left: 18px; margin-bottom: -1px;
+  padding: 7px 22px 7px 18px;
+  background: linear-gradient(100deg, rgba(16, 30, 52, .95), rgba(12, 20, 38, .82));
+  border: 1px solid var(--line-hi); border-bottom: 0;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 100%, 0 100%);
+  position: relative;
+}
+#nameplate::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--cyan);
+  box-shadow: 0 0 12px var(--cyan);
+}
+#speaker { font-family: var(--font-body); font-weight: 600; font-size: 16px; letter-spacing: .2em; color: #dff4ff; }
+#nameplate.narration { background: linear-gradient(100deg, rgba(24, 22, 40, .85), rgba(12, 14, 24, .6)); }
+#nameplate.narration #speaker { color: var(--violet); font-size: 13px; letter-spacing: .3em; }
+
+#textbox {
+  position: relative;
+  min-height: 168px;
+  padding: 26px 34px 30px;
+  background:
+    linear-gradient(180deg, rgba(9, 14, 27, .92), rgba(7, 11, 22, .96));
+  border: 1px solid var(--line);
+  box-shadow: 0 -10px 60px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(140, 200, 255, .08);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  overflow: hidden;
+}
+#textbox::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(127, 230, 255, .5), transparent 22%) top left / 100% 1px no-repeat,
+    linear-gradient(180deg, rgba(127, 230, 255, .5), transparent 60%) top left / 1px 100% no-repeat,
+    linear-gradient(270deg, rgba(157, 139, 255, .45), transparent 22%) bottom right / 100% 1px no-repeat,
+    linear-gradient(0deg, rgba(157, 139, 255, .45), transparent 60%) bottom right / 1px 100% no-repeat;
+}
+#dialogue-text {
+  font-family: var(--font-body);
+  font-size: 20px;
+  line-height: 1.95;
+  letter-spacing: .02em;
+  color: #e7eefb;
+  text-shadow: 0 1px 24px rgba(0, 0, 0, .6);
+  max-width: 96%;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+#dialogue-text .em { color: var(--cyan); }
+#dialogue-text .warn { color: var(--danger); }
+#dialogue-text .soft { color: var(--violet); }
+#dialogue-text .ruby { font-size: .62em; color: var(--ink-faint); letter-spacing: .1em; }
+
+#next-indicator {
+  position: absolute; right: 26px; bottom: 16px;
+  font-size: 11px; color: var(--cyan); opacity: 0;
+  animation: bob 1.4s ease-in-out infinite;
+}
+#next-indicator.on { opacity: .85; }
+
+#dialogue-tools {
+  position: absolute; right: 12px; bottom: -30px;
+  display: flex; gap: 6px;
+}
+.mini-btn {
+  font-size: 10px; letter-spacing: .18em; color: var(--ink-faint);
+  padding: 4px 9px; border: 1px solid transparent; border-radius: 2px;
+}
+.mini-btn:hover { color: var(--cyan); border-color: var(--line); }
+
+/* 章节标题卡 */
+.title-card {
+  position: absolute; inset: 0; z-index: 45;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: radial-gradient(70% 60% at 50% 50%, rgba(10, 18, 34, .92), rgba(4, 6, 12, .98));
+  animation: titleIn .8s ease both;
+  text-align: center;
+  padding: 24px;
+}
+.title-card .tc-no { font-family: var(--font-mono); font-size: 11px; letter-spacing: .5em; color: var(--cyan); margin-bottom: 18px; }
+.title-card .tc-main {
+  font-family: var(--font-serif); font-size: clamp(26px, 5vw, 46px); letter-spacing: .28em;
+  color: #f2f7ff; text-shadow: 0 0 40px rgba(127, 230, 255, .35);
+  padding-left: .28em;
+}
+.title-card .tc-sub { margin-top: 16px; font-size: 11px; letter-spacing: .42em; color: var(--ink-faint); text-transform: uppercase; }
+.title-card .tc-line { width: 1px; height: 46px; margin-top: 26px; background: linear-gradient(180deg, var(--cyan), transparent); }
+.title-card.out { animation: titleOut .6s ease both; }
